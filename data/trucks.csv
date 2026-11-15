@@ -1,0 +1,5 @@
+truck_id,vehicle_type,registration,assigned_driver_id,status,inspection_status,cargo_type,location_name,lat,lon,destination,last_maintenance,mileage_km,data_origin
+TRK-001,Rigid flatbed,DEMO-001-EC,DRV-001,In transit,Passed,Building materials (palletised),George (N2),-33.963,22.461,George Depot,2026-08-14,184200,Demonstration (synthetic)
+TRK-002,Container carrier,DEMO-002-EC,DRV-002,In transit,Due,General freight (containers),Humansdorp (N2),-34.032,24.771,Cape Town Harbor,2026-07-30,241750,Demonstration (synthetic)
+TRK-003,Road tanker (corrosives),DEMO-003-EC,DRV-003,In transit,Passed,Hydrochloric Acid,N2 near Riversdale (illustrative),-34.1358,21.6823,Port Elizabeth Depot,2026-09-05,129480,Demonstration (synthetic)
+TRK-004,Road tanker (flammable liquids),DEMO-004-EC,DRV-004,Scheduled,Overdue,Diesel,Mossel Bay Depot,-34.183,22.146,Port Elizabeth Depot,2026-06-18,312900,Demonstration (synthetic)

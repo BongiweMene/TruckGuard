@@ -1,0 +1,5 @@
+trip_id,truck_id,driver_id,cargo_type,cargo_class,cargo_load_kg,origin,destination,route_ref,status,progress_pct,is_hazardous,declared_risk,start_date,eta_date,data_origin
+TRP-1001,TRK-003,DRV-003,Hydrochloric Acid,Class 8 - Corrosive,16000,Cape Town Harbor,Port Elizabeth Depot,N2,In transit,45,True,Hazardous - corrosive (declared),2026-10-24,2026-10-26,Demonstration (synthetic)
+TRP-1002,TRK-001,DRV-001,Building materials (palletised),Non-hazardous,12000,Cape Town,George Depot,N2,In transit,55,False,Non-hazardous (declared),2026-10-25,2026-10-25,Demonstration (synthetic)
+TRP-1003,TRK-002,DRV-002,General freight (containers),Non-hazardous,18000,Port Elizabeth Depot,Cape Town Harbor,N2,In transit,15,False,Non-hazardous (declared),2026-10-25,2026-10-26,Demonstration (synthetic)
+TRP-1004,TRK-004,DRV-004,Diesel,Class 3 - Flammable liquid,24000,Mossel Bay Depot,Port Elizabeth Depot,N2,Scheduled,0,True,Hazardous - flammable liquid (declared),2026-10-27,2026-10-27,Demonstration (synthetic)

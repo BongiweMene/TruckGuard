@@ -1,0 +1,5 @@
+driver_id,name,assigned_truck_id,speeding_per_100km,harsh_braking_per_100km,harsh_cornering_per_100km,avg_weekly_hours,night_driving_pct,incidents_12m,inspection_overdue_days,data_origin
+DRV-001,Sipho Dlamini,TRK-001,3.0,2.0,1.0,46.0,15.0,0,0,Demonstration (synthetic)
+DRV-002,Anele Jacobs,TRK-002,5.0,3.0,2.0,50.0,25.0,0,0,Demonstration (synthetic)
+DRV-003,Lerato Maseko,TRK-003,4.0,2.5,1.5,48.0,20.0,0,0,Demonstration (synthetic)
+DRV-004,Thabo Nkosi,TRK-004,19.0,11.0,8.0,66.0,55.0,3,34,Demonstration (synthetic)

@@ -1,0 +1,5 @@
+inspection_id,truck_id,date,inspector,status,outstanding_issues,notes,data_origin
+INS-001,TRK-001,2026-10-02,Demo Inspector A,Passed,0,Routine inspection (demo record).,Demonstration (synthetic)
+INS-002,TRK-002,2026-09-21,Demo Inspector B,Passed,0,Routine inspection (demo record).,Demonstration (synthetic)
+INS-003,TRK-003,2026-10-10,Demo Inspector A,Passed,0,Pre-trip inspection (demo record).,Demonstration (synthetic)
+INS-004,TRK-004,2026-07-28,Demo Inspector B,Passed,0,Last recorded inspection; next one overdue (demo record).,Demonstration (synthetic)

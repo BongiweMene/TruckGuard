@@ -1,0 +1,23 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# Secrets
+.env
+.streamlit/secrets.toml
+# Local edits made in the app (restores demo data when deleted)
+user_data/
+# Large raw datasets and generated sensor data from the original prototype
+data/driverBehaviorDataset/
+data/truckguard_dataset.csv
+# Locally generated reports
+reports_output/
+*.log
+.DS_Store
+
+# Model files are regenerated automatically on first run (python -m models.train_model)
+models/artifacts/*.joblib
+models/artifacts/*.json
