@@ -27,7 +27,7 @@ st.markdown(
     "| Route map and corridor check | **Illustrative** schematic route and a simulation |\n"
     "| CSV and PDF reports | Implemented |\n"
     "| Live GPS, telematics, traffic, weather, road closures | **Not implemented** |\n"
-    "| Logins and roles, database, historical analytics | **Not implemented** (future work) |"
+    "| Local demo login and role-based page access | Implemented; no external identity provider |"
 )
 
 section_title("Technology")
@@ -44,7 +44,7 @@ st.markdown(
 
 section_title("Future improvements (not yet built)")
 st.markdown("GPS and telematics integration, live tracking, weather and road conditions, structure-clearance and restriction data in route checks, driver training "
-            "recommendations, maintenance forecasting, a database, authentication with role-based access, and validation on legitimate real-world data.")
+            "recommendations, maintenance forecasting, a database, deployment-grade identity management, and validation on legitimate real-world data.")
 
 show(f'<div class="card"><h4>Credits</h4><div class="row"><span>Author</span><span>{esc(config.AUTHOR)}</span></div>'
      f'<div class="row"><span>Repository</span><span><a href="{config.REPO_URL}" target="_blank" rel="noopener noreferrer">{esc(config.REPO_URL)}</a></span></div></div>')

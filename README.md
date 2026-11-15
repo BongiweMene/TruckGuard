@@ -76,9 +76,9 @@ legacy/sensor_pipeline/ scripts from the original sensor-based prototype
 
 UI code never contains business logic: pages call `core/` and `models/`, which have no Streamlit dependency and are unit tested.
 
-Authentication foundations live in `core/auth.py` and are not yet connected to the UI. To provision demonstration accounts,
-run `python scripts/create_demo_users.py`; set `DEMO_PASSWORD` to provide a shared password, or save the unique randomly
-generated credentials printed once by the script.
+Sign in through the app using an account provisioned by `python scripts/create_demo_users.py`. Set `DEMO_PASSWORD` to
+provide a shared password, or save the unique randomly generated credentials printed once by the script. Fleet managers
+can access all pages; driver accounts currently see only About while driver portal pages are developed.
 
 ## 7. The AI model
 

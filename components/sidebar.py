@@ -5,10 +5,18 @@ import config
 from components.images import img_tag
 from components.layout import show
 from core import data_store
+from core.session import current_user, logout
 
 
 def render() -> None:
     with st.sidebar:
+        user = current_user()
+        if user is not None:
+            with st.container(border=True):
+                st.caption(f'Signed in as {user.get("display_name", "")} ({user.get("role", "")})')
+                if st.button("Sign out", key="sign_out", width="stretch"):
+                    logout()
+
         show(f'''
         <div style="display:flex;align-items:center;gap:10px;margin:2px 0 4px 0">
         {img_tag("icons/logo.png", "TruckGuard AI logo", style="width:42px;height:42px")}
