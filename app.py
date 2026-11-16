@@ -15,6 +15,8 @@ from sklearn.ensemble import RandomForestClassifier
 import joblib
 
 from gps_service import get_test_gps_data
+from core import auth
+from auth_ui import render_auth_page
 from osiris_service import get_weather_data, normalize_weather_events
 
 
@@ -224,100 +226,7 @@ st.markdown(
 )
 
 
-# ============================================================
-# LOGIN PAGE
-# ============================================================
-
-def login_page():
-
-    st.markdown(
-        "<h1 style='text-align:center;'>🚛 TruckGuard AI</h1>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "<p style='text-align:center;'>AI-Powered Truck Driver & Vehicle Safety System</p>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown("---")
-
-    col1, col2, col3 = st.columns([1, 2, 1])
-
-    with col2:
-
-        st.subheader("🔐 Login")
-
-        role = st.radio(
-            "Select account type",
-            ["driver", "manager"],
-            horizontal=True,
-            format_func=lambda x:
-                "🚛 Driver" if x == "driver"
-                else "👨‍💼 Manager"
-        )
-
-        username = st.text_input(
-            "Username",
-            key="login_username"
-        )
-
-        password = st.text_input(
-            "Password",
-            type="password",
-            key="login_password"
-        )
-
-        if st.button(
-            "🔐 Login",
-            use_container_width=True,
-            type="primary"
-        ):
-
-            username_clean = username.strip().lower()
-            password_clean = password.strip()
-
-            if (
-                role == "driver"
-                and username_clean == "driver"
-                and password_clean == "Driver123"
-            ):
-
-                st.session_state.logged_in = True
-                st.session_state.user_role = "driver"
-
-                st.rerun()
-
-            elif (
-                role == "manager"
-                and username_clean == "manager"
-                and password_clean == "Manager123"
-            ):
-
-                st.session_state.logged_in = True
-                st.session_state.user_role = "manager"
-
-                st.rerun()
-
-            else:
-
-                st.error(
-                    f"❌ Incorrect {role} username or password."
-                )
-
-        st.markdown("---")
-
-        if role == "driver":
-
-            st.info(
-                "Demo login: driver / Driver123"
-            )
-
-        else:
-
-            st.info(
-                "Demo login: manager / Manager123"
-            )
+# Login and registration now live in auth_ui.py (Supabase Auth).
 
 
 # ============================================================
@@ -472,7 +381,7 @@ def driver_view():
 
     st.title("🚛 Driver View")
 
-    st.subheader("Welcome, Lerato Maseko")
+    st.subheader(f"Welcome, {auth.display_name()}")
 
     st.markdown("---")
 
@@ -1604,11 +1513,21 @@ def alerts_page():
 # MAIN APPLICATION
 # ============================================================
 
-if not st.session_state.logged_in:
+auth.restore_session()
 
-    login_page()
+if not auth.is_authenticated():
+
+    render_auth_page()
 
     st.stop()
+
+_user = auth.current_user()
+
+if _user.get("demo"):
+
+    st.warning(
+        "DEMO MODE — simulated data, no real authentication."
+    )
 
 
 # ============================================================
@@ -1616,6 +1535,18 @@ if not st.session_state.logged_in:
 # ============================================================
 
 if st.session_state.user_role == "driver":
+
+    auth.require_role("driver")
+
+    st.sidebar.title("🚛 TruckGuard AI")
+
+    st.sidebar.success(f"🚛 Driver: {auth.display_name()}")
+
+    if st.sidebar.button("🚪 Logout", use_container_width=True):
+
+        auth.sign_out()
+
+        st.rerun()
 
     driver_view()
 
@@ -1626,10 +1557,12 @@ if st.session_state.user_role == "driver":
 
 else:
 
+    auth.require_role("manager")
+
     st.sidebar.title("🚛 TruckGuard AI")
 
     st.sidebar.success(
-        "👨‍💼 Logged in as Manager"
+        f"👨‍💼 Manager: {auth.display_name()}"
     )
 
     st.sidebar.markdown("---")
@@ -1652,8 +1585,7 @@ else:
         use_container_width=True
     ):
 
-        st.session_state.logged_in = False
-        st.session_state.user_role = None
+        auth.sign_out()
 
         st.rerun()
 
